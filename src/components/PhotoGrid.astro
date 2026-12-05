@@ -1,0 +1,52 @@
+---
+// Placeholder gallery. Later: pass real images (astro:assets) instead of `count`.
+import Icon from './Icon.astro';
+
+interface Props {
+  count?: number;
+}
+const { count = 6 } = Astro.props;
+---
+
+<section class="gallery" aria-labelledby="referenciak">
+  <h2 id="referenciak">Referenciák</h2>
+  <ul role="list">
+    {
+      Array.from({ length: count }).map(() => (
+        <li class="ph">
+          <Icon name="image" size={28} />
+          <span>Fotó hamarosan</span>
+        </li>
+      ))
+    }
+  </ul>
+</section>
+
+<style>
+  .gallery {
+    margin-top: clamp(2.5rem, 2rem + 2vw, 3.5rem);
+  }
+  h2 {
+    font-size: var(--fs-xl);
+    margin-bottom: 1.25rem;
+  }
+  ul {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    gap: 1rem;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 220px), 1fr));
+  }
+  .ph {
+    aspect-ratio: 4 / 3;
+    display: grid;
+    place-content: center;
+    justify-items: center;
+    gap: 0.4rem;
+    border-radius: var(--radius-sm);
+    background: repeating-linear-gradient(-45deg, #e9edf2 0 12px, #e2e7ed 12px 24px);
+    color: var(--text-muted);
+    font-size: var(--fs-sm);
+    font-weight: 500;
+  }
+</style>

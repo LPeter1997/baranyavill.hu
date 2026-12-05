@@ -1,0 +1,31 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import CtaCard from '../components/CtaCard.astro';
+import PhotoGrid from '../components/PhotoGrid.astro';
+
+const intro = 'Villamos tervezés és szakmai háttér a kivitelezés mögött, a felméréstől az átadásig.';
+---
+
+<BaseLayout title="Mérnöki háttér, tervezés" description={intro}>
+  <PageHero title="Mérnöki háttér · Tervezés" intro={intro} icon="ruler" />
+  <div class="container section">
+    <div class="with-aside">
+      <div>
+        <div class="prose">
+          <p><em>Ez egy helyőrző szöveg – a végleges tartalom hamarosan érkezik.</em></p>
+          <h2>Végzettség és jogosultságok</h2>
+          <ul>
+            <li>Végzettség helyőrző szövege</li>
+            <li>Jogosultság / névjegyzéki szám helyőrző szövege</li>
+            <li>Tapasztalat (év) helyőrző szövege</li>
+          </ul>
+          <h2>Tervezés</h2>
+          <p>Rövid leírás a tervezési szolgáltatásokról: kiviteli tervek, mérőhely-tervek, átalakítások.</p>
+        </div>
+        <PhotoGrid count={3} />
+      </div>
+      <CtaCard />
+    </div>
+  </div>
+</BaseLayout>

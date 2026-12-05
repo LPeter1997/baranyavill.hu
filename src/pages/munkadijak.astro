@@ -1,0 +1,86 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import CtaCard from '../components/CtaCard.astro';
+
+// PLACEHOLDER prices — replace with real ones.
+const prices = [
+  { item: 'Kiszállás (Pécs és környéke)', price: '0 000 Ft' },
+  { item: 'Óradíj', price: '0 000 Ft / óra' },
+  { item: 'Villamos biztonsági felülvizsgálat (lakás)', price: '00 000 Ft-tól' },
+  { item: 'Villámvédelmi felülvizsgálat', price: 'egyedi ajánlat' },
+  { item: 'Mérőhely-kialakítás', price: 'egyedi ajánlat' },
+];
+const intro = 'Tájékoztató jellegű árak. A pontos ár a helyszíni felmérés után derül ki.';
+---
+
+<BaseLayout title="Munkadíjak" description={intro}>
+  <PageHero title="Munkadíjak" intro={intro} icon="receipt" />
+  <div class="container section">
+    <div class="with-aside">
+      <div>
+        <div class="table-wrap">
+          <table>
+            <caption class="visually-hidden">Tájékoztató munkadíjak</caption>
+            <thead>
+              <tr><th scope="col">Szolgáltatás</th><th scope="col">Ár</th></tr>
+            </thead>
+            <tbody>
+              {prices.map((p) => (
+                <tr><td>{p.item}</td><td>{p.price}</td></tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <p class="note">Az árak helyőrzők. Az árak bruttó összegek / ÁFA-tartalom: pontosítandó.</p>
+      </div>
+      <CtaCard />
+    </div>
+  </div>
+</BaseLayout>
+
+<style>
+  .table-wrap {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-sm);
+    overflow: hidden;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+  th,
+  td {
+    padding: 1rem 1.25rem;
+    text-align: left;
+    vertical-align: top;
+  }
+  th {
+    background: var(--navy-100);
+    color: var(--navy-900);
+    font-size: var(--fs-sm);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+  td:last-child,
+  th:last-child {
+    text-align: right;
+    white-space: nowrap;
+    font-weight: 600;
+  }
+  tbody tr + tr td {
+    border-top: 1px solid var(--border);
+  }
+  .note {
+    margin-top: 1rem;
+    color: var(--text-muted);
+    font-size: var(--fs-sm);
+  }
+  @media (max-width: 480px) {
+    td:last-child {
+      white-space: normal;
+    }
+  }
+</style>
