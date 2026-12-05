@@ -10,3 +10,9 @@ export const site = {
   area: 'Baranya vármegye és országosan',
   owner: 'Minta Mihály',
 };
+
+// Contact form endpoint (e.g. a Web3Forms / Formspree URL). PLACEHOLDER:
+// while empty, the form opens the visitor's e-mail app with the message pre-filled.
+export const contactForm = {
+  endpoint: '',
+};
