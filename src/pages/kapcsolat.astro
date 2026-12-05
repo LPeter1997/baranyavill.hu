@@ -1,0 +1,84 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import Icon from '../components/Icon.astro';
+import { site } from '../data/site';
+
+const intro = 'Ajánlatkéréssel, kérdéssel keressen bizalommal telefonon vagy e-mailben.';
+const items = [
+  { icon: 'phone', label: 'Telefon', value: site.phone, href: site.phoneHref },
+  { icon: 'mail', label: 'E-mail', value: site.email, href: `mailto:${site.email}` },
+  { icon: 'pin', label: 'Működési terület', value: site.area },
+];
+---
+
+<BaseLayout title="Kapcsolat" description={intro}>
+  <PageHero title="Kapcsolat" intro={intro} icon="phone" />
+  <div class="container section">
+    <ul class="cards" role="list">
+      {
+        items.map((i) => (
+          <li class="card">
+            <span class="chip"><Icon name={i.icon} size={24} /></span>
+            <span class="label">{i.label}</span>
+            {i.href ? <a href={i.href}>{i.value}</a> : <span class="value">{i.value}</span>}
+          </li>
+        ))
+      }
+    </ul>
+    <p class="person">Kapcsolattartó: <strong>{site.owner}</strong> (helyőrző)</p>
+  </div>
+</BaseLayout>
+
+<style>
+  .cards {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    gap: 1.25rem;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+  }
+  .card {
+    display: grid;
+    gap: 0.4rem;
+    justify-items: start;
+    padding: 1.5rem;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-sm);
+  }
+  .chip {
+    display: grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+    background: var(--amber-500);
+    color: var(--navy-900);
+    margin-bottom: 0.5rem;
+  }
+  .label {
+    font-size: var(--fs-sm);
+    color: var(--text-muted);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+  .card a,
+  .value {
+    font-size: var(--fs-xl);
+    font-weight: 700;
+    color: var(--navy-900);
+    text-decoration: none;
+    word-break: break-word;
+  }
+  .card a:hover {
+    color: var(--navy-700);
+    text-decoration: underline;
+  }
+  .person {
+    margin-top: 2rem;
+    color: var(--text-muted);
+  }
+</style>

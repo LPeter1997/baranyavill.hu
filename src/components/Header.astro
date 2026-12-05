@@ -1,0 +1,76 @@
+---
+import Icon from './Icon.astro';
+import Logo from './Logo.astro';
+import { site } from '../data/site';
+import { url } from '../lib/url';
+---
+
+<header class="site-header">
+  <div class="container bar">
+    <a class="brand" href={url('/')} aria-label={`${site.name} – főoldal`}>
+      <Logo />
+    </a>
+    <nav class="actions" aria-label="Gyors elérés">
+      <a class="phone" href={site.phoneHref}>
+        <Icon name="phone" size={18} />
+        <span class="phone-text">{site.phone}</span>
+        <span class="visually-hidden">Telefonhívás</span>
+      </a>
+      <a class="btn btn-primary cta" href={url('/kapcsolat/')}>Kapcsolat</a>
+    </nav>
+  </div>
+</header>
+
+<style>
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: rgb(11 31 51 / 0.96);
+    backdrop-filter: saturate(140%) blur(8px);
+    border-bottom: 1px solid rgb(255 255 255 / 0.08);
+  }
+  .bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    min-height: 68px;
+  }
+  .brand {
+    color: #fff;
+    text-decoration: none;
+  }
+  .actions {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+  .phone {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-width: 44px;
+    min-height: 44px;
+    color: #fff;
+    text-decoration: none;
+    font-weight: 600;
+    border-radius: 999px;
+  }
+  .phone:hover {
+    color: var(--amber-400);
+  }
+  .cta {
+    min-height: 42px;
+    padding-inline: 1.1rem;
+  }
+  @media (max-width: 640px) {
+    .phone-text {
+      display: none;
+    }
+    .phone {
+      border: 2px solid rgb(255 255 255 / 0.35);
+    }
+  }
+</style>

@@ -1,0 +1,105 @@
+---
+import Icon from './Icon.astro';
+import Logo from './Logo.astro';
+import { getCollection } from 'astro:content';
+import { site } from '../data/site';
+import { url } from '../lib/url';
+
+const services = (await getCollection('services')).sort((a, b) => a.data.order - b.data.order);
+const year = new Date().getFullYear();
+---
+
+<footer class="site-footer">
+  <div class="container grid">
+    <div class="about">
+      <Logo />
+      <p>{site.tagline}.</p>
+    </div>
+
+    <nav aria-labelledby="f-services">
+      <h2 id="f-services">Szolgáltatások</h2>
+      <ul>
+        {
+          services.map((s) => (
+            <li>
+              <a href={url(`/szolgaltatasok/${s.id}/`)}>{s.data.title}</a>
+            </li>
+          ))
+        }
+        <li><a href={url('/mernoki-hatter/')}>Mérnöki háttér, tervezés</a></li>
+      </ul>
+    </nav>
+
+    <div>
+      <h2>Kapcsolat</h2>
+      <ul class="contact">
+        <li><Icon name="phone" size={18} /><a href={site.phoneHref}>{site.phone}</a></li>
+        <li><Icon name="mail" size={18} /><a href={`mailto:${site.email}`}>{site.email}</a></li>
+        <li><Icon name="pin" size={18} /><span>{site.area}</span></li>
+      </ul>
+      <p class="more"><a href={url('/munkadijak/')}>Munkadíjak</a></p>
+    </div>
+  </div>
+  <div class="container legal">
+    <p>© {year} {site.name}. Minden jog fenntartva.</p>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    margin-top: clamp(2rem, 1rem + 4vw, 4rem);
+    background: var(--navy-900);
+    color: rgb(255 255 255 / 0.78);
+    font-size: var(--fs-sm);
+  }
+  .grid {
+    display: grid;
+    gap: 2rem;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    padding-block: 3rem 2rem;
+  }
+  .about :global(.logo) {
+    color: #fff;
+  }
+  .about p {
+    margin-top: 0.9rem;
+    max-width: 32ch;
+  }
+  h2 {
+    color: #fff;
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-bottom: 0.9rem;
+  }
+  ul {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    gap: 0.5rem;
+  }
+  a {
+    color: rgb(255 255 255 / 0.86);
+    text-decoration: none;
+  }
+  a:hover {
+    color: var(--amber-400);
+  }
+  .contact li {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+  }
+  .contact :global(svg) {
+    flex: none;
+    color: var(--amber-500);
+  }
+  .more {
+    margin-top: 0.9rem;
+  }
+  .legal {
+    padding-block: 1.25rem;
+    border-top: 1px solid rgb(255 255 255 / 0.1);
+    color: rgb(255 255 255 / 0.6);
+  }
+</style>

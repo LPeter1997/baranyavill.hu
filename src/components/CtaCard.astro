@@ -1,0 +1,45 @@
+---
+import Icon from './Icon.astro';
+import { site } from '../data/site';
+import { url } from '../lib/url';
+---
+
+<aside class="cta-card" aria-label="Ajánlatkérés">
+  <h2>Kérjen ajánlatot</h2>
+  <p>Hívjon, vagy írjon röviden a feladatról, és hamarosan jelentkezünk.</p>
+  <a class="btn btn-primary" href={site.phoneHref}><Icon name="phone" size={18} /> {site.phone}</a>
+  <a class="mail" href={`mailto:${site.email}`}><Icon name="mail" size={18} /> {site.email}</a>
+  <a class="all" href={url('/kapcsolat/')}>Minden elérhetőség →</a>
+</aside>
+
+<style>
+  .cta-card {
+    display: grid;
+    gap: 0.9rem;
+    padding: 1.5rem;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-top: 4px solid var(--amber-500);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-sm);
+  }
+  h2 {
+    font-size: var(--fs-xl);
+  }
+  p {
+    color: var(--text-muted);
+  }
+  .mail {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 44px;
+    font-weight: 600;
+    text-decoration: none;
+    word-break: break-all;
+  }
+  .all {
+    font-size: var(--fs-sm);
+    font-weight: 600;
+  }
+</style>

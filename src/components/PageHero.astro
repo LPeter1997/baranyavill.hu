@@ -1,0 +1,82 @@
+---
+import Icon from './Icon.astro';
+import { url } from '../lib/url';
+
+interface Props {
+  title: string;
+  intro?: string;
+  icon?: string;
+  badge?: string;
+}
+const { title, intro, icon, badge } = Astro.props;
+---
+
+<section class="page-hero">
+  <div class="container inner">
+    <a class="back" href={url('/')}><Icon name="back" size={16} /> Főoldal</a>
+    <div class="row">
+      {icon && <span class="chip"><Icon name={icon} size={30} /></span>}
+      <div>
+        {badge && <p class="badge">{badge}</p>}
+        <h1>{title}</h1>
+      </div>
+    </div>
+    {intro && <p class="intro">{intro}</p>}
+  </div>
+</section>
+
+<style>
+  .page-hero {
+    background: linear-gradient(160deg, var(--navy-800), var(--navy-900));
+    color: #fff;
+  }
+  .inner {
+    padding-block: clamp(2rem, 1.5rem + 3vw, 3.5rem);
+  }
+  .back {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    min-height: 44px;
+    color: rgb(255 255 255 / 0.75);
+    text-decoration: none;
+    font-size: var(--fs-sm);
+    font-weight: 600;
+  }
+  .back:hover {
+    color: var(--amber-400);
+  }
+  .row {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-top: 0.5rem;
+  }
+  .chip {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 60px;
+    height: 60px;
+    border-radius: 14px;
+    background: var(--amber-500);
+    color: var(--navy-900);
+  }
+  .badge {
+    color: var(--amber-400);
+    font-weight: 700;
+    font-size: var(--fs-sm);
+    letter-spacing: 0.06em;
+    margin-bottom: 0.2rem;
+  }
+  h1 {
+    color: #fff;
+    font-size: var(--fs-2xl);
+  }
+  .intro {
+    margin-top: 1rem;
+    max-width: 60ch;
+    font-size: var(--fs-lg);
+    color: rgb(255 255 255 / 0.82);
+  }
+</style>

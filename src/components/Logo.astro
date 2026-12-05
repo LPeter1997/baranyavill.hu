@@ -1,0 +1,35 @@
+---
+// Placeholder wordmark until a real logo exists.
+import { site } from '../data/site';
+---
+
+<span class="logo">
+  <span class="mark" aria-hidden="true">
+    <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
+      <path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"></path>
+    </svg>
+  </span>
+  <span class="word">{site.name}</span>
+</span>
+
+<style>
+  .logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+  }
+  .mark {
+    display: grid;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    background: var(--amber-500);
+    color: var(--navy-900);
+  }
+  .word {
+    font-size: 1.25rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+  }
+</style>
