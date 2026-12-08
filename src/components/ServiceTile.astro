@@ -1,0 +1,120 @@
+---
+import Icon from './Icon.astro';
+
+interface Props {
+  href: string;
+  title: string;
+  short: string;
+  icon: string;
+  badge?: string;
+}
+const { href, title, short, icon, badge } = Astro.props;
+---
+
+<a class="tile" href={href}>
+  <span class="head">
+    <span class="chip"><Icon name={icon} size={26} /></span>
+    {badge && <span class="badge">{badge}</span>}
+  </span>
+  <h3>{title}</h3>
+  <p>{short}</p>
+  <span class="more">Részletek <Icon name="arrow" size={18} /></span>
+</a>
+
+<style>
+  .tile {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+    height: 100%;
+    padding: 1.5rem;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-sm);
+    color: var(--text);
+    text-decoration: none;
+    position: relative;
+    overflow: hidden;
+    transition:
+      transform 0.25s var(--ease),
+      box-shadow 0.25s var(--ease),
+      border-color 0.25s var(--ease);
+  }
+  /* amber line that grows on hover */
+  .tile::before {
+    content: '';
+    position: absolute;
+    inset: 0 auto auto 0;
+    height: 4px;
+    width: 100%;
+    background: var(--amber-500);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.3s var(--ease);
+  }
+  .tile:hover,
+  .tile:focus-visible {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-md);
+    border-color: transparent;
+  }
+  .tile:hover::before,
+  .tile:focus-visible::before {
+    transform: scaleX(1);
+  }
+  .head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 0.4rem;
+  }
+  .chip {
+    display: grid;
+    place-items: center;
+    width: 52px;
+    height: 52px;
+    border-radius: 12px;
+    background: var(--navy-100);
+    color: var(--navy-800);
+    transition:
+      background-color 0.25s var(--ease),
+      color 0.25s var(--ease);
+  }
+  .tile:hover .chip,
+  .tile:focus-visible .chip {
+    background: var(--amber-500);
+    color: var(--navy-900);
+  }
+  .badge {
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    padding: 0.2rem 0.6rem;
+    border-radius: 999px;
+    background: var(--amber-100);
+    color: #6b4e00;
+  }
+  h3 {
+    font-size: 1.15rem;
+  }
+  p {
+    color: var(--text-muted);
+    font-size: 0.95rem;
+    flex: 1;
+  }
+  .more {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    font-weight: 600;
+    font-size: 0.95rem;
+    color: var(--navy-700);
+  }
+  .more :global(svg) {
+    transition: transform 0.25s var(--ease);
+  }
+  .tile:hover .more :global(svg) {
+    transform: translateX(4px);
+  }
+</style>

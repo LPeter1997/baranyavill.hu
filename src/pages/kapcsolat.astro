@@ -1,0 +1,101 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import ContactForm from '../components/ContactForm.astro';
+import Icon from '../components/Icon.astro';
+import { site } from '../data/site';
+
+const intro = 'Ajánlatkéréssel, kérdéssel keressen bizalommal telefonon, e-mailben vagy az alábbi űrlapon.';
+const items = [
+  { icon: 'phone', label: 'Telefon', value: site.phone, href: site.phoneHref },
+  { icon: 'mail', label: 'E-mail', value: site.email, href: `mailto:${site.email}` },
+  { icon: 'pin', label: 'Működési terület', value: site.area },
+];
+---
+
+<BaseLayout title="Kapcsolat" description={intro}>
+  <PageHero title="Kapcsolat" intro={intro} icon="phone" />
+  <div class="container section">
+    <div class="with-aside">
+      <ContactForm />
+      <div class="aside">
+        <ul class="cards" role="list">
+          {
+            items.map((i) => (
+              <li class="card">
+                <span class="chip"><Icon name={i.icon} size={22} /></span>
+                <span class="body">
+                  <span class="label">{i.label}</span>
+                  {i.href ? <a href={i.href}>{i.value}</a> : <span class="value">{i.value}</span>}
+                </span>
+              </li>
+            ))
+          }
+        </ul>
+        <p class="person">Kapcsolattartó: <strong>{site.owner}</strong> (helyőrző)</p>
+      </div>
+    </div>
+  </div>
+</BaseLayout>
+
+<style>
+  /* on phones/tablets show the quick contacts above the form */
+  @media (max-width: 999px) {
+    .aside {
+      order: -1;
+    }
+  }
+  .cards {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    gap: 1rem;
+  }
+  .card {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1.1rem 1.25rem;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-sm);
+  }
+  .chip {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 10px;
+    background: var(--amber-500);
+    color: var(--navy-900);
+  }
+  .body {
+    display: grid;
+    min-width: 0;
+  }
+  .label {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+  .card a,
+  .value {
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--navy-900);
+    text-decoration: none;
+    overflow-wrap: anywhere;
+  }
+  .card a:hover {
+    color: var(--navy-700);
+    text-decoration: underline;
+  }
+  .person {
+    margin-top: 1.25rem;
+    color: var(--text-muted);
+  }
+</style>

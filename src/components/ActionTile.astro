@@ -1,0 +1,74 @@
+---
+import Icon from './Icon.astro';
+
+interface Props {
+  href: string;
+  title: string;
+  text: string;
+  icon: string;
+}
+const { href, title, text, icon } = Astro.props;
+---
+
+<a class="action" href={href}>
+  <span class="chip"><Icon name={icon} size={22} /></span>
+  <span class="body">
+    <span class="title">{title}</span>
+    <span class="text">{text}</span>
+  </span>
+  <Icon name="arrow" size={20} class="arrow" />
+</a>
+
+<style>
+  .action {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1.1rem 1.25rem;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-sm);
+    color: var(--text);
+    text-decoration: none;
+    transition:
+      transform 0.25s var(--ease),
+      box-shadow 0.25s var(--ease);
+  }
+  .action:hover,
+  .action:focus-visible {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-md);
+  }
+  .chip {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 10px;
+    background: var(--amber-100);
+    color: #6b4e00;
+  }
+  .body {
+    flex: 1;
+    display: grid;
+  }
+  .title {
+    font-weight: 700;
+    color: var(--navy-900);
+    font-size: 1.05rem;
+  }
+  .text {
+    color: var(--text-muted);
+    font-size: 0.9rem;
+  }
+  .action :global(.arrow) {
+    flex: none;
+    color: var(--navy-700);
+    transition: transform 0.25s var(--ease);
+  }
+  .action:hover :global(.arrow) {
+    transform: translateX(4px);
+  }
+</style>

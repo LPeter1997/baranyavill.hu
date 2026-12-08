@@ -1,0 +1,29 @@
+---
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/PageHero.astro';
+import CtaCard from '../../components/CtaCard.astro';
+import PhotoGrid from '../../components/PhotoGrid.astro';
+
+export async function getStaticPaths() {
+  const services = await getCollection('services');
+  return services.map((service) => ({ params: { slug: service.id }, props: { service } }));
+}
+
+const { service } = Astro.props;
+const { Content } = await render(service);
+const { title, short, icon, badge } = service.data;
+---
+
+<BaseLayout title={badge && badge.length <= 4 ? `${badge} – ${title}` : title} description={short}>
+  <PageHero title={title} intro={short} icon={icon} badge={badge} />
+  <div class="container section">
+    <div class="with-aside">
+      <div>
+        <div class="prose"><Content /></div>
+        <PhotoGrid />
+      </div>
+      <CtaCard />
+    </div>
+  </div>
+</BaseLayout>
