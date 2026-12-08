@@ -20,10 +20,6 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - uses: withastro/action@v6
-        env:
-          # Site is served from lpeter1997.github.io/baranyavill.hu/ until the
-          # custom domain is live. Remove this line when public/CNAME is added.
-          SITE_BASE: /baranyavill.hu
 
   deploy:
     needs: build
